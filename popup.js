@@ -67,7 +67,19 @@ async function render() {
     const copy = el("button", { textContent: "Open (keep)", title: "Open but keep the saved copy" });
     copy.onclick = () => restoreSession(s, true);
     const del = el("button", { textContent: "✕", title: "Delete" });
-    del.onclick = async () => { await setSessions((await getSessions()).filter((x) => x.id !== s.id)); render(); };
+    let armed = false, timer;
+    del.onclick = async () => {
+      if (!armed) { // first click: ask for confirmation
+        armed = true;
+        del.textContent = "Sure?";
+        del.style.cssText = "background:#dc2626;color:#fff;border-color:#dc2626";
+        timer = setTimeout(() => { armed = false; del.textContent = "✕"; del.style.cssText = ""; }, 3000);
+        return;
+      }
+      clearTimeout(timer); // second click: really delete
+      await setSessions((await getSessions()).filter((x) => x.id !== s.id));
+      render();
+    };
     sBox.append(el("div", { className: "row" }, info, open, copy, del));
   });
 }
