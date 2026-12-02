@@ -4,7 +4,7 @@
 
 Too many windows open? Keep working in one, stash the others, and restore them later with a single click. No account, no cloud, no tracking: everything stays in your browser.
 
-<!-- Add a screenshot or GIF here: ![Window Stash demo](docs/demo.gif) -->
+![Window Stash](docs/screenshot.png)
 
 ## ✨ Features
 
