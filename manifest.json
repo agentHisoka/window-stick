@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Window Stash",
+  "version": "0.1.0",
+  "description": "Save a browser window with all its tabs, close it, and restore it later.",
+  "permissions": ["tabs", "storage"],
+  "action": { "default_popup": "popup.html", "default_title": "Window Stash" },
+  "browser_specific_settings": {
+    "gecko": { "id": "window-stash@example.com" }
+  }
+}
