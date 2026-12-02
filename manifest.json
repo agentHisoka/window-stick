@@ -3,9 +3,30 @@
   "name": "Window Stash",
   "version": "0.1.0",
   "description": "Save a browser window with all its tabs, close it, and restore it later.",
-  "permissions": ["tabs", "storage"],
-  "action": { "default_popup": "popup.html", "default_title": "Window Stash" },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Window Stash",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
   "browser_specific_settings": {
-    "gecko": { "id": "window-stash@example.com" }
-  }
+    "gecko": {
+      "id": "window-stash@example.com"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://github.com/YOUR-USERNAME/window-stash"
 }
