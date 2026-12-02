@@ -3,6 +3,7 @@ const api = globalThis.browser ?? globalThis.chrome;
 
 const getSessions = async () => (await api.storage.local.get("sessions")).sessions || [];
 const setSessions = (sessions) => api.storage.local.set({ sessions });
+const justClosed = new Set(); // window ids we just closed (browser may still list them for a moment)
 const restorable = (url) => /^https?:|^file:|^ftp:/.test(url || "");
 
 function el(tag, props = {}, ...children) {
@@ -24,6 +25,8 @@ async function stashWindow(win, name) {
     tabs,
   });
   await setSessions(sessions);
+  justClosed.add(win.id);
+  render(); // update the lists right away
   await api.windows.remove(win.id); // close only after saving succeeded
   render();
 }
@@ -39,7 +42,7 @@ async function restoreSession(session, keep) {
 async function render() {
   const current = await api.windows.getCurrent();
   const all = await api.windows.getAll({ populate: true, windowTypes: ["normal"] });
-  const others = all.filter((w) => w.id !== current.id);
+  const others = all.filter((w) => w.id !== current.id && !justClosed.has(w.id));
 
   const wBox = document.getElementById("windows");
   wBox.replaceChildren();
@@ -70,3 +73,4 @@ async function render() {
 }
 
 render();
+api.windows.onRemoved.addListener(render); // refresh when any window closes
